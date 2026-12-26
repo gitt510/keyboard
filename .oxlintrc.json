@@ -1,0 +1,121 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "react",
+    "typescript",
+    "oxc"
+  ],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": [
+              "@mantine/**",
+              "@tabler/**"
+            ],
+            "message": "Use components/ui instead: ui is the one door to the UI library"
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/pages/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@mantine/**",
+                  "@tabler/**"
+                ],
+                "message": "Use components/ui instead: ui is the one door to the UI library"
+              },
+              {
+                "regex": "^(\\.\\.?/)+app(/|$)",
+                "message": "Dependencies run app -> pages -> components -> ui"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/components/**",
+        "src/hooks/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@mantine/**",
+                  "@tabler/**"
+                ],
+                "message": "Use components/ui instead: ui is the one door to the UI library"
+              },
+              {
+                "regex": "^(\\.\\.?/)+app(/|$)",
+                "message": "Dependencies run app -> pages -> components -> ui"
+              },
+              {
+                "regex": "^(\\.\\.?/)+pages(/|$)",
+                "message": "Dependencies run app -> pages -> components -> ui"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/components/ui/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^\\.\\./",
+                "message": "Pass it in through props instead: ui must not depend on anything outside ui"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/app/Provider.tsx",
+        "src/app/Shell.tsx"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@tabler/**"
+                ],
+                "message": "Use components/ui instead: ui is the one door to Tabler"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
